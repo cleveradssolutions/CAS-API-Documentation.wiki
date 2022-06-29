@@ -1,18 +1,29 @@
-Authorization
+## Authorization
+
 POST [/api/login](https://cleveradssolutions.com/api/login)
+
+```
 Request body: multipart/form-data { "email": "examapl@host.com", "password": "thisisapassword" }
-    Response JSON:
-        {
-            "access_token": "Auth token"
-        }
+```
+```
+Response JSON:
+    {
+        "access_token": "Auth token"
+    }
+```
 
     Use token for Authorization every API request using the Bearer scheme (Example: 'Bearer $yourToken')
     Token lifetime: 15 minutes.
                             
-Ad Sources
+## Ad Sources
+
 GET [/api/mediation/adsources](https://cleveradssolutions.com/api/mediation/adsources)
+
+```
 NO Parameters
 Array of objects with structure: { "Id": 'ad source id (integer)', "AdSource_Name": "Ad Source name (string)" }
+```
+```json
     [
         {
             "Id ": 2,
@@ -23,11 +34,17 @@ Array of objects with structure: { "Id": 'ad source id (integer)', "AdSource_Nam
             "AdSource_Name": "MobFox"
         }
     ]
+```
                             
-Applications
+## Applications
+
 GET [/api/mediation/apps](https://cleveradssolutions.com/api/mediation/apps)
+```
 NO Parameters
-Array of objects with structure: { "App_ID": 'app id (integer)', "Bundle_ID": "App Bundle", "Name": "App name", "Status": "active/test/inactive" }
+Array of objects with structure: { "App_ID": 'app id (integer)', "Bundle_ID": "App Bundle", "Name": "App name", "Status": 
+"active/test/inactive" }
+```
+```
     [
         {
             "App_ID": 999,
@@ -42,11 +59,17 @@ Array of objects with structure: { "App_ID": 'app id (integer)', "Bundle_ID": "A
             "Status": "active"
         }
     ]
+```
                             
-Countries
+## Countries
+
 GET [/api/mediation/country](https://cleveradssolutions.com/api/mediation/country)
+
+```
 NO Parameters
 Array of objects with structure: { "Id ": 1, "Country_Name": "Algeria" }
+```
+```json
     [
         {
             "Id ": 4,
@@ -61,9 +84,13 @@ Array of objects with structure: { "Id ": 1, "Country_Name": "Algeria" }
             "Country_Name": "Belgium"
         }
     ]
+```
                             
-Mediation report
+## Mediation report
+
 POST [/api/mediation/data](https://cleveradssolutions.com/api/mediation/data)
+
+```
     Request body: application/json
     {
         "filter": [
@@ -193,6 +220,8 @@ POST [/api/mediation/data](https://cleveradssolutions.com/api/mediation/data)
 	  ],
 	  "calcTotal": true
 	}        
+```
+```
                         
 JSON with requesting structure.
 {
@@ -220,8 +249,9 @@ JSON with requesting structure.
         "est_earnings": 2.1434299805550836
     }
 }
+```
                             
-Formats
+## Formats
                             
 1: Banner
 2: Interstitial
